@@ -80,6 +80,10 @@ the platform budget *without* `systemctl restart nvidia-powerd`.
 
 ## Status
 
-Local fix pending upstream response on issue #1549 (patch in this repo is
-the same diff proposed there). The lenovolegionlinux per-read WMI
+Verified live 2026-12-11 on the reporting machine (LOQ 15APH8, RTX 4050
+Laptop, 620.85.02): after reboot on the patched DKMS build (+ regenerated
+initramfs), 30× `platform_profile` reads → assert delta 0 (pre-patch: +66);
+`performance` → `balanced` → `performance` moves `enforced.power.limit`
+95 W → 80 W → 95 W with no `nvidia-powerd` restart. Comment posted on
+NVIDIA/open-gpu-kernel-modules#1549. The lenovolegionlinux per-read WMI
 amplifier is a separate upstream issue.
