@@ -83,7 +83,12 @@ the platform budget *without* `systemctl restart nvidia-powerd`.
 Verified live 2026-12-11 on the reporting machine (LOQ 15APH8, RTX 4050
 Laptop, 620.85.02): after reboot on the patched DKMS build (+ regenerated
 initramfs), 30× `platform_profile` reads → assert delta 0 (pre-patch: +66);
-`performance` → `balanced` → `performance` moves `enforced.power.limit`
-95 W → 80 W → 95 W with no `nvidia-powerd` restart. Comment posted on
-NVIDIA/open-gpu-kernel-modules#1549. The lenovolegionlinux per-read WMI
-amplifier is a separate upstream issue.
+95 W → 80 W → 95 W with no `nvidia-powerd` restart. Comment on
+NVIDIA/open-gpu-kernel-modules#1549; upstream PR:
+https://github.com/NVIDIA/open-gpu-kernel-modules/pull/1657
+
+The lenovolegionlinux per-read WMI amplifier is fixed upstream
+(commit `32b42dde3`, "read live GetThermalMode on LOQ 15APH8 (82XT)",
+closes their #677 — but not yet in a release; installed 0.1.10 still
+issues the live read per sysfs access). This patch removes the NVIDIA-side
+assert storm regardless of which side stops triggering it.
